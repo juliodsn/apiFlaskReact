@@ -1,20 +1,53 @@
-## About
-<p align="justify"> This project was developed with the purpose of enhancing skills in Angular for front-end development and Flask for building a CRUD API, utilizing SQLite as the database. 
-Through this implementation, the project aims to provide hands-on experience in designing and integrating a full-stack application, reinforcing best practices in software development. </p>
+# 📚 Book Management — Flask & React
 
-## Technologies Used
-<p align="left"> 
-  &emsp;
-  <a href="" target="_blank"> 
-    <img alt="Flask" src="https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white">
-  </a>
-  &emsp;
-   <a href="" target="_blank">
-    <img alt="React" src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
-  </a>
-  &emsp;
-  <a href=""><img alt="Node" src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white"></a>
-  &emsp;
-    <img alt="SQLite" src ="https://img.shields.io/badge/SQLite-000?style=for-the-badge&logo=sqlite&logoColor=07405E"/>
-  &emsp;
-</p>
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask) ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite)
+
+A full-stack educational application for managing a book catalog through a Python REST API and React interface.
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    A[React UI] -->|Axios and REST| B[Flask API :5001]
+    B --> C[SQLAlchemy]
+    C --> D[(SQLite)]
+```
+
+## 📂 Components
+
+- `api_crud/` — Flask application, book model, resources and integration tests.
+- `livros-ui/` — React application, book list and form, and Axios service.
+
+## 🔌 API
+
+The UI uses `http://localhost:5001/api/v1/livros`.
+
+| Method | Route |
+| --- | --- |
+| GET, POST | /api/v1/livros |
+| GET, PUT, DELETE | /api/v1/livros/{id} |
+
+## 🚀 Local development
+
+The backend entry point is `api_crud/app.py` and the Python dependencies are in `api_crud/requirements.txt`. Run it from its directory after setting up a virtual environment and dependencies.
+
+For the frontend, from `livros-ui/`:
+
+```bash
+npm install
+npm start
+```
+
+The legacy Python and JavaScript dependencies need compatibility testing in a clean environment. The original backend uses debug mode and permissive CORS; it is intended for local learning, not public deployment.
+
+## 🧪 Testing
+
+Backend integration tests are in `api_crud/tests/`. The UI includes a React test scaffold; see `npm test`.
+
+## 🛣️ Roadmap
+
+- [ ] Modernize dependency and database initialization.
+- [ ] Introduce validated book schemas and predictable errors.
+- [ ] Configure frontend API URL through environment settings.
+- [ ] Remove generated artifacts from the working tree and use synthetic fixtures.
+- [ ] Add catalog analytics and data export.
